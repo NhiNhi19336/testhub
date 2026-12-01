@@ -13,14 +13,14 @@ Công cụ chạy kiểm thử **chức năng** cho web, API và app Android —
 - **⏰ Hẹn giờ**: một lần · mỗi N phút (≥30) · hằng ngày/tuần/tháng.
 - Lịch sử, báo cáo HTML + JUnit XML (CI), chế độ **Demo** không cần gì.
 
-## Tải về (mục Releases)
+## Tải về (thư mục [`downloads/`](downloads))
 | File | Dùng |
 |------|------|
-| `TestHub-*.apk` | cài thẳng lên Android (bản dự phòng đã build) |
-| `testhub-1.0.0.zip` | engine cho PC/laptop (Windows/Mac/Linux) — giải nén, bấm đúp `TestHub-Server` |
-| `testhub-mobile-1.0.0.zip` | gói web cho workflow build APK/AAB **có plugin** (Capacitor 8) |
-| `testhub-mobile-lite-1.0.0.zip` | như trên, không plugin (dự phòng) |
-| `testhub-store-1.0.0.zip` | ảnh, mô tả, trang quyền riêng tư cho Google Play |
+| [`TestHub-1.0.0-build2005.apk`](downloads/TestHub-1.0.0-build2005.apk) | cài thẳng lên Android (bản dự phòng đã build, có plugin Shizuku — build trước khi có giả lập nhiều model, hẹn giờ, dán kịch bản, nhiều site; muốn đủ thì build lại từ `testhub-mobile`) |
+| [`testhub-1.0.0.zip`](downloads/testhub-1.0.0.zip) | engine cho PC/laptop (Windows/Mac/Linux) — giải nén, bấm đúp `TestHub-Server` |
+| [`testhub-mobile-1.0.0.zip`](downloads/testhub-mobile-1.0.0.zip) | gói web cho workflow build APK/AAB **có plugin** (Capacitor 8) |
+| [`testhub-mobile-lite-1.0.0.zip`](downloads/testhub-mobile-lite-1.0.0.zip) | như trên, không plugin (dự phòng) |
+| [`testhub-store-1.0.0.zip`](downloads/testhub-store-1.0.0.zip) | ảnh, mô tả, trang quyền riêng tư cho Google Play |
 
 ## Thư mục
 | Thư mục | Nội dung |
