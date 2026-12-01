@@ -1,0 +1,12 @@
+# docker compose up -d   (nhớ đổi mật khẩu)
+services:
+  testhub:
+    build: .
+    restart: unless-stopped
+    ports: ["4300:4300"]
+    environment:
+      TESTHUB_TOKEN: "doi-mat-khau-nay"
+    volumes:
+      - ./projects:/app/projects     # kịch bản sửa ngoài máy, khỏi build lại
+      - ./reports:/app/reports       # giữ report + lịch sử khi restart
+      # - ./assetlinks.json:/app/public/.well-known/assetlinks.json:ro   # bật khi đã có APK (doc 08)

@@ -1,0 +1,38 @@
+name: mobile smoke (adb)
+# Test app Android tải từ Play Console (bản closed/internal testing — "test kín")
+# hoặc APK bạn có. Cần: 1 emulator/thiết bị nối vào MÁY CHẠY ENGINE (adb devices thấy).
+#
+# Thay các lệnh echo demo bằng lệnh adb thật (đã ghi ngay bên cạnh).
+# Bạn chỉ test app mình có quyền test — đây là kiểm thử chức năng, không phá app.
+cases:
+  - name: Thiết bị sẵn sàng
+    type: shell
+    steps:
+      - cmd: { label: "adb devices", run: "echo 'List of devices\nemulator-5554\tdevice'", stdoutContains: "device" }
+        # thật: adb devices
+
+  - name: Cài & mở app (closed testing)
+    type: shell
+    steps:
+      - cmd: { label: "install apk", run: "echo 'Success'", stdoutContains: "Success", timeout: 120000 }
+        # thật: adb install -r -t ./app-internal.apk
+      - cmd: { label: "launch", run: "echo 'Starting: Intent com.ban.app/.MainActivity'", stdoutContains: "Starting" }
+        # thật: adb shell am start -n com.ban.app/.MainActivity
+      - cmd: { label: "app đang chạy", run: "echo 'com.ban.app'", stdoutContains: "com.ban.app" }
+        # thật: adb shell pidof com.ban.app   (hoặc dumpsys activity | grep mResumedActivity)
+
+  - name: Màn hình chính không crash (UI còn element)
+    type: shell
+    steps:
+      - cmd: { label: "dump UI", run: "echo '<node text=\"Đăng nhập\"/>'", stdoutContains: "Đăng nhập" }
+        # thật: adb exec-out uiautomator dump /dev/tty  (kiểm text/nút mong đợi)
+      - cmd: { label: "không có ANR/crash", run: "echo ''", stderrContains: "" }
+        # thật: adb logcat -d -b crash  (assert KHÔNG chứa package của bạn)
+
+  # Giao diện native: chụp bằng adb rồi so baseline (visual-diff cho mobile)
+  - name: Ảnh màn hình chính khớp baseline
+    type: visual
+    capture: "echo 'demo' >/dev/null; node -e \"const {PNG}=require('pngjs');const p=new PNG({width:64,height:64});for(let i=0;i<p.data.length;i+=4){p.data[i]=30;p.data[i+1]=40;p.data[i+2]=90;p.data[i+3]=255}process.stdout.write(PNG.sync.write(p))\""
+    baseline: mobile-home.png
+    threshold: 0.01
+    # thật: capture: "adb exec-out screencap -p"

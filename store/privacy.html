@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b55e6">
+<title>Chính sách quyền riêng tư · TestHub</title>
+<style>
+:root{--bg:#f1f1ef;--paper:#fff;--ink:#16181d;--mute:#565a63;--acc:#4b55e6;--line:#e2e2de;--todo:#b42318;--todo-bg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0c10;--paper:#13151b;--ink:#e9ebf0;--mute:#9aa0ad;--acc:#7a84ff;--line:#262a33;--todo:#ff8a80;--todo-bg:#3a1714;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:32px max(18px,env(safe-area-inset-left,0px)) 56px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:700;font-size:18px}
+.brand span{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center}
+h1{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+.date{color:var(--mute);margin:0 0 26px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+h2{font-size:1.05rem;margin:0 0 8px}
+p,ul{margin:0}
+ul{padding-left:1.2em}
+li+li{margin-top:4px}
+a{color:var(--acc)}
+.todo{color:var(--todo);background:var(--todo-bg);padding:1px 6px;border-radius:5px;font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span><svg width="18" height="18" viewBox="0 0 128 128" aria-hidden="true"><path d="M34 66l18 18 34-40" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TestHub</div>
+<h1>Chính sách quyền riêng tư</h1>
+<p class="date">Cập nhật ngày 01/12/2026.</p>
+
+<section>
+<h2>Tóm tắt</h2>
+<ul>
+<li>TestHub là ứng dụng khách: nó chỉ kết nối tới <b>máy chủ TestHub do chính bạn</b> (hoặc tổ chức của bạn) cài đặt và vận hành.</li>
+<li>Nhà phát triển không thu thập, không lưu và không bán dữ liệu của bạn. Không quảng cáo, không công cụ phân tích, không tài khoản.</li>
+</ul>
+</section>
+
+<section>
+<h2>Dữ liệu được gửi đi</h2>
+<ul>
+<li><b>Tới máy chủ bạn nhập:</b> mật khẩu truy cập (để xác thực), yêu cầu chạy kiểm thử và cấu hình lần chạy. Máy chủ trả về kết quả, ảnh chụp màn hình và báo cáo. Hãy dùng địa chỉ HTTPS để dữ liệu được mã hoá trên đường truyền.</li>
+<li><b>Không có bên thứ ba:</b> ứng dụng không dùng quảng cáo, công cụ phân tích hay SDK bên ngoài; phông chữ được đóng gói sẵn trong ứng dụng.</li>
+<li><b>Chế độ "Test trên máy này":</b> ứng dụng gửi yêu cầu trực tiếp tới các địa chỉ web/API do bạn nhập để kiểm thử; lịch sử chạy lưu trên điện thoại.</li>
+<li><b>Test app trên điện thoại (Shizuku):</b> khi bạn bật Shizuku và cấp quyền, TestHub đọc danh sách app có biểu tượng trên màn hình chính (tên, icon), mở app bạn chọn, đọc cấu trúc màn hình, chụp màn hình, đọc nhật ký lỗi và bộ nhớ của app đó. Mọi thứ chỉ xử lý và lưu trên điện thoại, không gửi đi đâu.</li>
+<li>Ứng dụng không gửi dữ liệu nào cho nhà phát triển.</li>
+</ul>
+</section>
+
+<section>
+<h2>Dữ liệu chỉ nằm trên máy bạn</h2>
+<p>Địa chỉ máy chủ, mật khẩu truy cập, lựa chọn giao diện sáng/tối và trạng thái chế độ xem thử được lưu trong bộ nhớ của ứng dụng trên thiết bị. Xoá dữ liệu ứng dụng hoặc gỡ ứng dụng sẽ xoá chúng.</p>
+</section>
+
+<section>
+<h2>Dữ liệu trên máy chủ của bạn</h2>
+<p>Kịch bản kiểm thử, ảnh chụp màn hình, báo cáo và lịch sử chạy được lưu trên máy chủ bạn vận hành. Bạn kiểm soát và chịu trách nhiệm về dữ liệu đó, kể cả dữ liệu của ứng dụng đang được kiểm thử.</p>
+</section>
+
+<section>
+<h2>Quyền truy cập</h2>
+<ul><li><b>Internet</b>: kết nối máy chủ của bạn và các địa chỉ bạn kiểm thử.</li>
+<li><b>Shizuku</b> (chỉ khi bạn tự bật): chạy lệnh kiểm thử như công cụ gỡ lỗi Android (adb) để điều khiển app bạn chọn test.</li>
+<li><b>Dịch vụ tiền cảnh + thông báo</b>: hiện thông báo "TestHub đang kiểm thử" và giữ lượt test chạy khi app được test đang mở; tự tắt khi xong.</li>
+<li>Không dùng camera, micro, vị trí, danh bạ.</li></ul>
+</section>
+
+<section>
+<h2>Trẻ em</h2>
+<p>TestHub là công cụ dành cho người làm kiểm thử và phát triển phần mềm, không hướng tới trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em.</p>
+</section>
+
+<section>
+<h2>Thay đổi chính sách</h2>
+<p>Khi chính sách thay đổi, trang này được cập nhật kèm ngày cập nhật mới ở đầu trang.</p>
+</section>
+
+<section>
+<h2>Liên hệ</h2>
+<p>Email: <span class="todo">[ĐIỀN EMAIL LIÊN HỆ]</span></p>
+</section>
+
+<hr>
+
+<h1>Privacy policy (English)</h1>
+<p class="date">Last updated December 1, 2026.</p>
+
+<section>
+<h2>Summary</h2>
+<ul>
+<li>TestHub is a client app. It only connects to a <b>TestHub server that you</b> (or your organization) install and operate.</li>
+<li>The developer does not collect, store or sell your data. No ads, no analytics, no accounts.</li>
+</ul>
+</section>
+
+<section>
+<h2>Data sent from the app</h2>
+<ul>
+<li><b>To the server you enter:</b> your access password (for authentication), test run requests and run settings. The server returns results, screenshots and reports. Use an HTTPS address so this data is encrypted in transit.</li>
+<li><b>No third parties:</b> the app contains no ads, analytics or third-party SDKs; fonts are bundled inside the app.</li>
+<li><b>"Test on this phone" mode:</b> the app sends requests directly to the web/API addresses you enter to test them; run history is stored on the phone.</li>
+<li><b>On-device app testing (Shizuku):</b> after you enable Shizuku and grant access, TestHub reads the list of apps shown on your home screen (names, icons), opens the app you choose, reads its screen structure, takes screenshots and reads that app's crash log and memory use. All of this is processed and stored only on your phone and is never sent anywhere.</li>
+<li>The app sends no data to the developer.</li>
+</ul>
+</section>
+
+<section>
+<h2>Data stored only on your device</h2>
+<p>The server address, access password, light/dark theme choice and demo-mode setting are kept in the app's storage on your device. Clearing the app's data or uninstalling the app deletes them.</p>
+</section>
+
+<section>
+<h2>Data on your server</h2>
+<p>Test scripts, screenshots, reports and run history are stored on the server you operate. You control and are responsible for that data, including data from the apps you test.</p>
+</section>
+
+<section>
+<h2>Permissions</h2>
+<ul><li><b>Internet</b>: to reach your server and the addresses you test.</li>
+<li><b>Shizuku</b> (only if you enable it): runs test commands like the Android debugging tool (adb) to drive the app you chose to test.</li>
+<li><b>Foreground service + notifications</b>: shows a "TestHub is testing" notification and keeps the run alive while the tested app is open; stops when the run ends.</li>
+<li>No camera, microphone, location or contacts.</li></ul>
+</section>
+
+<section>
+<h2>Children</h2>
+<p>TestHub is a tool for software testers and developers. It is not directed at children under 13 and does not knowingly collect children's data.</p>
+</section>
+
+<section>
+<h2>Contact</h2>
+<p>Email: <span class="todo">[YOUR CONTACT EMAIL]</span></p>
+</section>
+</main>
+</body>
+</html>

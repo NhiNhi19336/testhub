@@ -1,0 +1,36 @@
+name: backend giả lập (Go th-mock)
+# Chưa có backend thật? Khai báo route giả, TestHub tự bật th-mock trước khi chạy và tắt sau.
+mocks:
+  - port: 4501
+    routes:
+      - { method: GET,  path: /api/user,   status: 200, body: { id: 7, name: "Lan", vip: true } }
+      - { method: POST, path: /api/order,  status: 201, body: { orderId: "A-1001" }, delayMs: 120 }
+      - { path: "/api/promo*",             status: 503, body: { error: "maintenance" } }
+cases:
+  - name: Lấy user từ backend giả
+    type: api
+    target: http://127.0.0.1:4501
+    request: { method: GET, url: "http://127.0.0.1:4501/api/user" }
+    assert:
+      - status: 200
+      - jsonPath: { path: "name", equals: "Lan" }
+
+  - name: Đặt hàng (trễ 120ms vẫn trong giới hạn)
+    type: api
+    request: { method: POST, url: "http://127.0.0.1:4501/api/order", body: { sku: "AO-01", qty: 1 } }
+    assert:
+      - status: 201
+      - jsonPath: { path: "orderId", contains: "A-" }
+      - maxMs: 1000
+
+  - name: Khuyến mãi bảo trì trả 503
+    type: api
+    request: { method: GET, url: "http://127.0.0.1:4501/api/promo/today" }
+    assert:
+      - status: 503
+
+  - name: Backend đã bị gọi đủ 3 lần
+    type: api
+    request: { method: GET, url: "http://127.0.0.1:4501/__mock/calls" }
+    assert:
+      - jsonPath: { path: "count", equals: 3 }

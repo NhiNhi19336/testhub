@@ -1,0 +1,38 @@
+name: demo-shop smoke
+# Kịch bản mẫu: kiểm thử chức năng (không phá app). Sửa target sang app của bạn.
+cases:
+  - name: Đăng nhập hiển thị dashboard
+    type: web
+    target: http://localhost:4399
+    steps:
+      - goto: http://localhost:4399/
+      - fill: { selector: "#user", value: "demo" }
+      - fill: { selector: "#pass", value: "demo123" }
+      - click: "#submit"
+      - waitFor: "#dashboard"
+      - assertText: { selector: "#welcome", contains: "Welcome demo" }
+      - screenshot: dashboard.png
+
+  - name: Health API trả về ok
+    type: api
+    target: http://localhost:4399
+    request: { method: GET, url: "http://localhost:4399/api/health" }
+    assert:
+      - status: 200
+      - jsonPath: { path: "status", equals: "ok" }
+      - maxMs: 1500
+
+  - name: Products API có 3 mục
+    type: api
+    target: http://localhost:4399
+    request: { method: GET, url: "http://localhost:4399/api/products" }
+    assert:
+      - status: 200
+      - jsonPath: { path: "count", equals: 3 }
+      - jsonPath: { path: "items[0].name", contains: "Áo" }
+
+  - name: CLI/mobile hook (shell)
+    type: shell
+    steps:
+      - cmd: { label: "liệt kê thiết bị (demo)", run: "echo 'device: emulator-5554'", stdoutContains: "emulator" }
+      - cmd: { label: "phiên bản app (demo)", run: "echo 'v1.0.0'", stdoutContains: "v1" }

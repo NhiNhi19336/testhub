@@ -1,0 +1,12 @@
+name: plugin header check
+cases:
+  - name: Content-Type là HTML
+    type: header
+    request: { url: "http://localhost:4399", method: GET }
+    assert:
+      - { name: content-type, contains: text/html }
+  - name: Health trả JSON
+    type: header
+    request: { url: "http://localhost:4399/api/health" }
+    assert:
+      - { name: content-type, contains: application/json }

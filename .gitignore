@@ -1,0 +1,8 @@
+node_modules/
+reports/
+mat-khau.txt
+ket-noi.txt
+bin/cloudflared*
+bin/platform-tools/
+bin/bundletool-*.jar
+bin/*.jks

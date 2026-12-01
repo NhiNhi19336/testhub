@@ -1,0 +1,27 @@
+name: demo-shop visual + db
+# Lần chạy đầu: tạo baseline (pass). Lần sau: so pixel với baseline.
+cases:
+  - name: Giao diện trang chủ không đổi
+    type: visual
+    target: http://localhost:4399
+    baseline: home.png
+    threshold: 0.01          # cho phép lệch tối đa 1% pixel
+
+  - name: DB có đúng 3 đơn hàng
+    type: db
+    db:
+      driver: sqlite
+      dsn: demo/shop.sqlite
+      query: "SELECT count(*) AS c FROM orders"
+    assert:
+      - value: { column: c, equals: 3 }
+
+  - name: Có ít nhất 2 đơn đã thanh toán
+    type: db
+    db:
+      driver: sqlite
+      dsn: demo/shop.sqlite
+      query: "SELECT id, total FROM orders WHERE status='paid'"
+    assert:
+      - rowCount: { min: 2 }
+      - jsonPath: { path: "rows[0].total", equals: 120 }

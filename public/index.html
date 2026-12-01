@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b55e6">
+<link rel="icon" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<title>TestHub</title>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand"><img src="/icon.svg" alt=""><b>TestHub</b></div>
+    <nav class="tabs" role="tablist" aria-label="Chế độ">
+      <button role="tab" id="t-quick" aria-controls="p-quick" aria-selected="true">⚡ Web</button>
+      <button role="tab" id="t-app" aria-controls="p-app" aria-selected="false">📱 App</button>
+      <button role="tab" id="t-suite" aria-controls="p-suite" aria-selected="false">📋 Kịch bản</button>
+      <button role="tab" id="t-hist" aria-controls="p-hist" aria-selected="false">🕘 Lịch sử</button>
+    </nav>
+    <button class="ico" id="srv" title="Đổi server" aria-label="Đổi server" hidden>⚙</button>
+    <button class="ico" id="theme" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện">◐</button>
+  </div>
+</header>
+
+<main class="in">
+  <div class="demo-bar" id="demobar" hidden><span><b>Chế độ xem thử</b> · dữ liệu mẫu, không chạy test thật</span><button type="button" id="demo-exit">Nối server thật</button></div>
+  <!-- Quick Test: dán URL, chạy ngay -->
+  <section id="p-quick" role="tabpanel" aria-labelledby="t-quick">
+    <form class="quick" id="qform">
+      <label for="qurl" class="lbl">Dán link web hoặc link app</label>
+      <div class="qrow">
+        <input id="qurl" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="trang-web.com · link Play · com.ten.app" required>
+        <button type="submit" class="go">Test ngay</button>
+      </div>
+      <div class="models" id="q-models" role="group" aria-label="Giả lập máy"></div>
+      <p class="hint" id="q-hint">Mở trang · kiểm tra hiển thị · tiêu đề · tốc độ phản hồi · chụp màn hình. Không cần viết kịch bản. Test app Android ở tab 📱 App.</p>
+      <div class="frow"><span class="or">hoặc</span><label class="upl"><input type="file" id="q-file" accept=".html,.htm,.zip,.tgz,.gz,text/html,application/zip">⬆ Chọn file web</label><span class="hint">.html · .zip · .tgz</span></div>
+    </form>
+    <details class="panel guide" id="sites">
+      <summary class="ph"><span>🏢 Nhiều site · hệ thống đại lý</span><span class="muted">▾</span></summary>
+      <div class="gbody">
+        <label class="lbl-s" for="st-list">Site — mỗi dòng: domain | cấp | tên đại lý · dòng "# Cấp 2" = nhóm</label>
+        <textarea id="st-list" class="ta" rows="6" spellcheck="false" autocapitalize="off" placeholder="# Cấp 1&#10;dailyhanoi.vn | | Đại lý Hà Nội&#10;dailyhcm.vn | | Đại lý Sài Gòn&#10;# Cấp 2&#10;shop-abc.com.vn | | Cửa hàng ABC"></textarea>
+        <div class="sgrid">
+          <label class="lbl-s wide">Tên thương hiệu (phẩy)<input id="st-brand" placeholder="ABC, ABC Việt Nam" autocomplete="off"></label>
+          <label class="lbl-s wide">Chữ bắt buộc<input id="st-must" placeholder="Hotline, Bảo hành" autocomplete="off"></label>
+          <label class="lbl-s wide">Chữ cấm<input id="st-forbid" placeholder="giá sốc, hàng nhái" autocomplete="off"></label>
+          <label class="lbl-s">Trang tối đa / site<input type="number" id="st-max" min="1" max="100" value="15"></label>
+        </div>
+        <label class="lbl-s" for="st-fields">Lấy dữ liệu — mỗi dòng: tên = CSS selector</label>
+        <textarea id="st-fields" class="ta" rows="3" spellcheck="false" autocapitalize="off" placeholder="Giá = .price&#10;Địa chỉ = .address, footer .addr"></textarea>
+        <div class="arow"><button class="go sm" type="button" id="st-run">▶ Quét tất cả</button><button class="lghost sm" type="button" id="st-csv" hidden>⬇ Tải CSV</button><span class="hint" id="st-msg"></span></div>
+        <p class="hint">Mỗi site: trang chủ, link hỏng, tốc độ, SSL, tên thương hiệu &amp; tên đại lý, chữ bắt buộc/cấm, số ĐT/email, dữ liệu theo selector, <b>so với lần quét trước</b> (giá/ĐT/trang đổi). Tôn trọng robots.txt, nghỉ giữa các trang. Chỉ quét site bạn quản lý hoặc được phép.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Kịch bản: chọn suite + tick case + cấu hình lượt/timeout -->
+  <!-- App Android: app đã cài (icon thật) · ném APK vào · 3 cách test -->
+  <section id="p-app" role="tabpanel" aria-labelledby="t-app" hidden>
+    <div class="acol">
+      <div class="panel">
+        <div class="ph"><span id="a-dev-t">Điện thoại đang nối</span><button class="ico sm" id="a-ref" title="Tải lại" aria-label="Tải lại">↻</button></div>
+        <div id="a-dev"><p class="empty">Đang kiểm tra…</p></div>
+      </div>
+      <details class="panel guide" id="a-guide">
+        <summary class="ph"><span>Nối điện thoại (làm 1 lần)</span><span class="muted">▾</span></summary>
+        <div class="gbody">
+          <ol class="steps-ol">
+            <li>Điện thoại và máy chạy server dùng <b>cùng Wi-Fi</b>.</li>
+            <li>Cài đặt → Thông tin điện thoại → bấm <b>Số hiệu bản tạo</b> 7 lần.</li>
+            <li>Tuỳ chọn nhà phát triển → bật <b>Gỡ lỗi không dây</b> → <b>Ghép nối thiết bị bằng mã ghép nối</b>.</li>
+            <li>Chia đôi màn hình, nhập <b>IP:cổng</b> và <b>mã 6 số</b> đang hiện → Ghép đôi.</li>
+            <li>Nhập <b>IP:cổng</b> ở màn hình Gỡ lỗi không dây (cổng khác lúc ghép) → Kết nối.</li>
+          </ol>
+          <div class="qrow"><input id="a-phost" placeholder="IP:cổng ghép · 192.168.1.5:37123" inputmode="url" autocomplete="off"><input id="a-pcode" class="code" placeholder="Mã 6 số" inputmode="numeric" maxlength="6" autocomplete="off"><button class="go" id="a-pair">Ghép đôi</button></div>
+          <div class="qrow"><input id="a-chost" placeholder="IP:cổng kết nối · 192.168.1.5:41235" inputmode="url" autocomplete="off"><button class="go" id="a-conn">Kết nối</button></div>
+          <p class="hint">Có cáp? Bật <b>Gỡ lỗi USB</b>, cắm vào máy chạy server, bấm <b>Cho phép</b> trên điện thoại là xong.</p>
+          <p id="a-msg" class="hint"></p>
+        </div>
+      </details>
+      <div class="panel" id="a-mode-box">
+        <div class="ph"><span>Cách test</span></div>
+        <div class="gbody">
+          <div class="seg" role="radiogroup" aria-label="Cách test">
+            <button type="button" role="radio" data-mode="smoke" aria-checked="true">⚡ Nhanh</button>
+            <button type="button" role="radio" data-mode="explore" aria-checked="false">🧭 Như tester</button>
+            <button type="button" role="radio" data-mode="endurance" aria-checked="false">🔁 Dùng nhiều lần</button>
+          </div>
+          <p class="hint" id="a-mode-hint"></p>
+          <div class="arow" id="a-mode-opt"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="a-appsbox">
+      <div class="ph"><span>App trên máy</span><span class="muted" id="a-count"></span>
+        <label class="upl sm"><input type="file" id="a-apk" accept=".apk,.apks,.xapk,.apkm,.aab,application/vnd.android.package-archive,application/octet-stream,application/zip">⬆ Cài file app</label></div>
+      <div class="gbody"><input id="a-q" class="search" placeholder="Tìm app · tên hoặc gói" autocomplete="off">
+        <p class="hint">Chạm để chọn · <b>giữ rồi kéo icon</b> thả xuống thanh Test bên dưới · <b>ném file</b> .apk · .apks · .xapk · .apkm · .aab vào trang (hoặc bấm ⬆ Cài file app) để cài rồi test luôn.</p>
+        <p class="hint" id="a-umsg"></p></div>
+      <div id="a-grid" class="agrid"></div>
+    </div>
+  </section>
+
+  <section id="p-suite" role="tabpanel" aria-labelledby="t-suite" hidden>
+    <div class="suite-grid">
+      <div class="panel">
+        <div class="ph">Bộ kịch bản</div>
+        <div id="suites" class="slist"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span id="sname">Chọn một bộ kịch bản</span>
+          <label class="all"><input type="checkbox" id="all" checked> Chọn hết</label></div>
+        <div id="cases" class="clist"><p class="empty">Danh sách case hiện ở đây.</p></div>
+      </div>
+    </div>
+    <details class="panel guide" id="paste">
+      <summary class="ph"><span>✍️ Dán kịch bản (YAML)</span><span class="muted">▾</span></summary>
+      <div class="gbody">
+        <textarea id="y-text" rows="12" spellcheck="false" autocapitalize="off" placeholder="name: Kịch bản của tôi&#10;cases:&#10;  - name: Trang chủ mở được&#10;    type: web&#10;    target: https://trang-web.com&#10;    steps:&#10;      - goto: https://trang-web.com&#10;      - assertTitle: { contains: Shop }"></textarea>
+        <div class="arow">
+          <button class="lghost sm" type="button" id="y-tpl">Mẫu</button>
+          <button class="lghost sm" type="button" id="y-load">Lấy bộ đang chọn</button>
+          <button class="lghost sm" type="button" id="y-check">Kiểm tra</button>
+          <input id="y-name" class="yname" placeholder="tên để lưu" autocomplete="off">
+          <button class="lghost sm" type="button" id="y-save">Lưu</button>
+          <button class="go sm" type="button" id="y-run">▶ Chạy</button>
+        </div>
+        <p class="hint" id="y-msg"></p>
+        <p class="hint" id="y-help"></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Lịch sử chạy -->
+  <section id="p-hist" role="tabpanel" aria-labelledby="t-hist" hidden>
+    <div class="panel" id="sched">
+      <div class="ph"><span>⏰ Hẹn giờ chạy tự động</span><span class="muted" id="s-count"></span></div>
+      <div class="gbody">
+        <div id="s-list"></div>
+        <details class="sform" id="s-form"><summary>+ Thêm lịch</summary>
+          <div class="sgrid">
+            <label class="lbl-s">Chạy gì<select id="s-kind"><option value="web">Web · link</option><option value="suite">Kịch bản</option><option value="app">App Android</option><option value="sites">Nhiều site (cấu hình ở tab Web)</option></select></label>
+            <label class="lbl-s wide">Đích<input id="s-target" autocomplete="off" spellcheck="false"><select id="s-suite" hidden></select></label>
+            <label class="lbl-s">Lặp<select id="s-type"><option value="daily">Hằng ngày</option><option value="weekly">Hằng tuần</option><option value="monthly">Hằng tháng</option><option value="every">Mỗi N phút</option><option value="once">Một lần</option></select></label>
+            <span class="sgrid" id="s-when"></span>
+            <label class="lbl-s">Lượt mỗi lần<input type="number" id="s-rep" min="1" max="50" value="1"></label>
+          </div>
+          <p class="hint" id="s-note"></p>
+          <div class="arow"><button class="go sm" type="button" id="s-add">Lưu lịch</button><span id="s-msg" class="hint"></span></div>
+        </details>
+      </div>
+    </div>
+    <div class="kpis" id="hk"></div>
+    <div class="panel"><div class="tbl" id="htable"></div></div>
+  </section>
+
+  <!-- Cấu hình lượt chạy (dùng chung Quick + Kịch bản) -->
+  <div class="opts" id="opts">
+    <label>Số lượt chạy <input type="number" id="o-rep" min="1" max="50" value="1"></label>
+    <label>Timeout tối đa / bước (giây) <input type="number" id="o-to" min="1" max="600" value="15"></label>
+    <label class="chk"><input type="checkbox" id="o-stop"> Dừng khi gặp lỗi đầu tiên</label>
+    <button id="run" class="go" disabled>▶ Chạy kịch bản</button>
+  </div>
+
+  <!-- Bảng chạy live -->
+  <section id="live" hidden>
+    <div class="kpis">
+      <div class="kpi"><b id="k-total">0</b><small>case</small></div>
+      <div class="kpi ok"><b id="k-pass">0</b><small>đạt</small></div>
+      <div class="kpi bad"><b id="k-fail">0</b><small>lỗi</small></div>
+      <div class="kpi"><b id="k-ms">0</b><small>ms</small></div>
+      <div class="kpi"><b id="k-rate">—</b><small>tỉ lệ</small></div>
+    </div>
+    <div class="prog"><i id="bar"></i></div>
+    <div id="infra"></div>
+    <div id="console"></div>
+    <div class="endbar" id="endbar" hidden>
+      <span id="endtxt"></span>
+      <a id="rep" class="btn" target="_blank" rel="noopener">Mở report HTML</a>
+    </div>
+  </section>
+</main>
+<div class="dock" id="dock" hidden>
+  <div class="dock-in">
+    <span class="dock-ico" id="dock-ico"></span>
+    <span class="dock-txt"><b id="dock-name">Thả app vào đây</b><small id="dock-sub">để test</small></span>
+    <button class="go" id="dock-go" disabled>▶ Test</button>
+  </div>
+</div>
+<div id="login" class="login" hidden>
+  <form id="lform" class="lbox">
+    <img src="/icon.svg" alt="" width="44" height="44">
+    <h2>TestHub</h2>
+    <div id="lchoice" class="lchoice" hidden>
+      <button type="button" class="lcard" id="lc-local"><b>📱 Test ngay trên máy này</b><small>Không cần khoá · test web &amp; API thật, chạy trực tiếp trên điện thoại</small></button>
+      <button type="button" class="lcard" id="lc-server"><b>🔐 Nối máy chủ TestHub</b><small>Có mật khẩu · đủ tính năng, kể cả test app Android</small></button>
+      <button class="lghost" type="button" id="ldemo">Xem thử (Demo) — dữ liệu mẫu</button>
+    </div>
+    <div id="lfields" class="lfields">
+      <p class="hint" id="lhint">Nhập mật khẩu truy cập (TESTHUB_TOKEN) của server.</p>
+      <input id="lserver" type="url" inputmode="url" autocomplete="url" placeholder="https://testhub.ten-mien.com" hidden>
+      <input id="lpass" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+      <button class="go" type="submit">Vào</button>
+      <button class="lghost" type="button" id="lback" hidden>← Chọn cách khác</button>
+    </div>
+    <p id="lerr" class="err"></p>
+  </form>
+</div>
+<script src="/js-yaml.min.js"></script>
+<script src="/th-android.js"></script>
+<script src="/th-sites.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

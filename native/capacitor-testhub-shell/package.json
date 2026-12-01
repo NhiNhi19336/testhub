@@ -1,0 +1,10 @@
+{
+  "name": "capacitor-testhub-shell",
+  "version": "1.0.0",
+  "description": "TestHub: chạy lệnh shell qua Shizuku để kiểm thử app trên chính điện thoại (Android).",
+  "license": "UNLICENSED",
+  "private": true,
+  "files": ["android/src/main/", "android/build.gradle", "android/proguard-rules.pro", "README.md"],
+  "capacitor": { "android": { "src": "android" } },
+  "peerDependencies": { "@capacitor/core": ">=8.0.0" }
+}

@@ -1,0 +1,8 @@
+{
+  "plugins": [
+    "../tmp/plugins/capacitor-testhub-shell-1.0.0.tgz"
+  ],
+  "permissions": [],
+  "queries": [],
+  "bg": "#0b0c10"
+}
