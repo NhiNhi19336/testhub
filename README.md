@@ -50,3 +50,7 @@ Thư mục gốc là phần máy chủ: `src` viết bằng Node, `public` là g
 Chỉ test app và site của bạn, hoặc của người đã cho phép. Mình làm cái này để kiểm thử, không phải để tấn công, làm sập server hay buff lượt xem.
 
 Có dùng lại của người khác: phông chữ Inter, Space Grotesk, JetBrains Mono (giấy phép SIL OFL), js-yaml, cheerio, app-info-parser, Capacitor (MIT), Shizuku API và Playwright (Apache 2.0). Cảm ơn mọi người.
+
+## Viết cùng
+
+Viết cùng Claude của Anthropic. Nói thật thì Claude gánh khoảng 90% phần code. Mình lo 10% còn lại: nghĩ xem muốn có gì, chê chỗ nào xấu, rồi bắt sửa tới khi vừa ý thì thôi.
