@@ -305,6 +305,15 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--sub
 .ta,#y-text{width:100%;min-height:220px;font:13px/1.5 var(--mono);padding:12px;border-radius:var(--rs);border:1px solid var(--line);background:var(--raise);color:var(--ink);resize:vertical;tab-size:2}
 .yname{width:150px;font:14px var(--ui);padding:7px 10px;border-radius:var(--rs);border:1px solid var(--line);background:var(--raise);color:var(--ink)}
 .stbl{overflow-x:auto;margin-top:12px;max-width:100%}.stbl table{border-collapse:collapse;font:12px var(--mono);min-width:100%}.stbl th,.stbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}.stbl td.w{white-space:normal;min-width:180px}.stbl tr.lv td{background:var(--raise);font-weight:700;color:var(--ink)}
+.dsel{font:13px var(--ui);padding:5px 8px;border-radius:var(--rs);border:1px solid var(--line);background:var(--raise);color:var(--ink)}
+.dchart{display:flex;gap:3px;align-items:flex-end;height:140px;border-bottom:1px solid var(--line);padding:18px 0 4px;overflow-x:auto}
+.dchart .b{flex:1 0 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;min-width:14px}
+.dchart .b i{width:72%;border-radius:4px 4px 0 0;display:block;min-height:2px}
+.dchart .b small{font:9px var(--mono);color:var(--faint);margin-top:3px}
+.dchart .b em{font:600 9px var(--mono);font-style:normal;color:var(--sub);position:absolute;top:-14px}
+.dtop{margin-top:12px}.dtop li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
+body:not([data-role=admin]) .adm{display:none!important}
+body[data-role=viewer] .go,body[data-role=viewer] #s-form,body[data-role=viewer] #paste,body[data-role=viewer] .upl{display:none!important}
 .sgrid{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
 .sgrid .wide{flex:1 1 220px}.sgrid .wide input,.sgrid .wide select{width:100%}
 .lbl-s select{font:14px var(--ui);padding:8px 10px;border-radius:var(--rs);border:1px solid var(--line);background:var(--raise);color:var(--ink);min-width:120px}

@@ -13,6 +13,7 @@
 | 09 | [plugin.md](09-plugin.md) | Viết loại test riêng |
 | 10 | [da-nen-tang.md](10-da-nen-tang.md) | Chạy mọi máy: native vs fallback Node |
 | 12 | [nhieu-site.md](12-nhieu-site.md) | Quét & giám sát nhiều site (hệ thống đại lý): thương hiệu, giá, ĐT, link hỏng, SSL, so lần trước, CSV |
+| 13 | [doanh-nghiep.md](13-doanh-nghiep.md) | Cảnh báo Telegram/webhook, tổng quan, PDF tuần, tài khoản & phân quyền |
 | 11 | [google-play.md](11-google-play.md) | Lên Google Play: AAB, App access, Data safety, test kín |
 
 Gõ `/<tên>` kiểu dev hay dùng: mỗi file đứng độc lập, copy-chạy được ngay.

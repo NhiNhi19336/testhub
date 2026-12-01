@@ -31,7 +31,8 @@ KIỂM THỬ APP ANDROID
 • 3 cách test: Nhanh · Như tester (tự đi khắp app, bấm từng nút, bỏ qua nút nguy hiểm) · Dùng nhiều lần (nhiều vòng liên tục, theo dõi RAM, thời gian mở, số lần văng)
 • Ngay trên điện thoại: bật Shizuku 1 lần (Gỡ lỗi không dây), TestHub tự mở app, thao tác, chụp màn hình rồi quay về báo kết quả
 • Ném file vào là test: .apk, .apks/.xapk/.apkm (APK tách phần), .aab (qua máy chủ); file web .html, .zip, .tgz
-• Giám sát nhiều site (hệ thống đại lý): thương hiệu, tên đại lý, giá, số ĐT, link hỏng, SSL, so với lần quét trước, xuất CSV
+• Giám sát nhiều site (hệ thống đại lý): thương hiệu, tên đại lý, kiểm giá niêm yết, khuyến mãi hết hạn, logo, số ĐT, link hỏng, SSL, so với lần quét trước, xuất CSV
+• Doanh nghiệp: cảnh báo Telegram/webhook, bảng tổng quan, báo cáo PDF, tài khoản & phân quyền
 • Qua máy chủ: chạy 1 lần trên nhiều điện thoại/máy ảo đang nối; giả lập nhiều model (iPhone, Galaxy, Pixel, iPad, PC) khi test web; hẹn giờ chạy hằng ngày/tuần/tháng
 • Mỗi lượt kiểm thử: thời gian khởi động, app còn chạy, ảnh chụp màn hình, đọc giao diện, về nền rồi mở lại, xoay ngang, crash/ANR, bộ nhớ, phiên bản, SDK, dung lượng và quyền app xin
 
@@ -81,7 +82,8 @@ ANDROID APP TESTING
 • 3 test styles: Quick · Like a tester (explores the app, taps every button, skips risky ones) · Repeated use (many cycles; tracks memory, launch time and crashes)
 • Right on the phone: enable Shizuku once (Wireless debugging); TestHub opens the app, drives it, takes screenshots and comes back with the results
 • Drop a file to test it: .apk, .apks/.xapk/.apkm (split APKs), .aab (via the server); web files .html, .zip, .tgz
-• Monitor many sites (dealer networks): brand, dealer name, prices, phone numbers, broken links, SSL, changes since last scan, CSV export
+• Monitor many sites (dealer networks): brand, dealer name, list-price checks, expired promotions, logo, phone numbers, broken links, SSL, changes since last scan, CSV export
+• For teams: Telegram/webhook alerts, overview dashboard, PDF reports, user accounts and roles
 • With a server: run once across several connected phones/emulators; emulate many models (iPhone, Galaxy, Pixel, iPad, desktop) for web tests; schedule daily/weekly/monthly runs
 • Each run checks: startup time, app still running, screenshots, UI structure, background and resume, landscape rotation, crashes/ANRs, memory, version, SDK, size and requested permissions
 

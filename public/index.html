@@ -51,6 +51,15 @@
           <label class="lbl-s wide">Chữ cấm<input id="st-forbid" placeholder="giá sốc, hàng nhái" autocomplete="off"></label>
           <label class="lbl-s">Trang tối đa / site<input type="number" id="st-max" min="1" max="100" value="15"></label>
         </div>
+        <label class="lbl-s" for="st-prices">Giá chuẩn — mỗi dòng: từ khoá tên sản phẩm = giá (so với giá đại lý niêm yết)</label>
+        <textarea id="st-prices" class="ta" rows="3" spellcheck="false" placeholder="Máy lọc X1 = 1.250.000&#10;Bình nóng lạnh B2 = 3.490.000"></textarea>
+        <div class="sgrid">
+          <label class="lbl-s">Selector giá<input id="st-psel" placeholder=".price" autocomplete="off" spellcheck="false"></label>
+          <label class="lbl-s">Lệch cho phép (%)<input type="number" id="st-tol" min="0" max="100" value="0"></label>
+          <label class="lbl-s">Logo (từ khoá ảnh)<input id="st-logo" placeholder="logo-abc" autocomplete="off" spellcheck="false"></label>
+          <label class="lbl-s wide">Từ khoá khuyến mãi<input id="st-promo" placeholder="khuyến mãi, giảm giá, ưu đãi, flash sale" autocomplete="off"></label>
+        </div>
+        <label class="all"><input type="checkbox" id="st-shot"> Chụp trang chủ từng đại lý (máy chủ) — so nhận diện bằng mắt</label>
         <label class="lbl-s" for="st-fields">Lấy dữ liệu — mỗi dòng: tên = CSS selector</label>
         <textarea id="st-fields" class="ta" rows="3" spellcheck="false" autocapitalize="off" placeholder="Giá = .price&#10;Địa chỉ = .address, footer .addr"></textarea>
         <div class="arow"><button class="go sm" type="button" id="st-run">▶ Quét tất cả</button><button class="lghost sm" type="button" id="st-csv" hidden>⬇ Tải CSV</button><span class="hint" id="st-msg"></span></div>
@@ -138,6 +147,35 @@
 
   <!-- Lịch sử chạy -->
   <section id="p-hist" role="tabpanel" aria-labelledby="t-hist" hidden>
+    <div class="panel" id="dash">
+      <div class="ph"><span>📊 Tổng quan</span><span class="arow"><select id="d-days" class="dsel"><option value="7">7 ngày</option><option value="30" selected>30 ngày</option><option value="90">90 ngày</option></select><button class="lghost sm" type="button" id="d-pdf">⬇ PDF</button></span></div>
+      <div class="gbody"><div class="dchart" id="d-chart"></div><div id="d-top"></div></div>
+    </div>
+    <details class="panel guide adm" id="notify">
+      <summary class="ph"><span>🔔 Cảnh báo tự động</span><span class="muted" id="n-state">▾</span></summary>
+      <div class="gbody">
+        <p class="hint">Lượt chạy (kể cả hẹn giờ) có lỗi → gửi tin. Telegram: tạo bot với <b>@BotFather</b> lấy token, nhắn bot 1 câu rồi lấy chat id (vd qua <b>@userinfobot</b>). Webhook: Slack · Discord · Google Chat · Mattermost · n8n/Make (để chuyển Zalo, email…).</p>
+        <div class="sgrid">
+          <label class="lbl-s wide">Telegram bot token<input id="n-tok" autocomplete="off" spellcheck="false" placeholder="123456:ABC…"></label>
+          <label class="lbl-s">Chat id<input id="n-chat" autocomplete="off" placeholder="123456789"></label>
+          <label class="lbl-s">Gửi khi<select id="n-on"><option value="fail">có lỗi</option><option value="always">mọi lượt</option></select></label>
+        </div>
+        <div class="sgrid"><label class="lbl-s wide">Thêm webhook (https://…)<input id="n-hook" autocomplete="off" spellcheck="false" placeholder="https://hooks.slack.com/services/…"></label></div>
+        <label class="all"><input type="checkbox" id="n-weekly"> Gửi PDF tổng hợp tuần qua Telegram (thứ 2, 08:00)</label>
+        <div class="arow"><button class="go sm" type="button" id="n-save">Lưu</button><button class="lghost sm" type="button" id="n-test">Gửi thử</button><button class="lghost sm" type="button" id="n-pdf">Gửi PDF tuần ngay</button><button class="lghost sm" type="button" id="n-clear">Xoá webhook</button></div>
+        <p class="hint" id="n-msg"></p>
+      </div>
+    </details>
+    <details class="panel guide adm" id="users">
+      <summary class="ph"><span>👥 Tài khoản &amp; phân quyền</span><span class="muted">▾</span></summary>
+      <div class="gbody">
+        <p class="hint"><b>Quản trị</b> = mật khẩu chung (TESTHUB_TOKEN): làm mọi thứ. <b>Tester</b>: chạy test, quét site, dán kịch bản. <b>Chỉ xem</b>: xem kết quả, lịch sử, tổng quan. Đăng nhập bằng tên + mật khẩu riêng.</p>
+        <div id="u-list"></div>
+        <div class="sgrid"><label class="lbl-s">Tên<input id="u-name" autocomplete="off" autocapitalize="off"></label><label class="lbl-s">Mật khẩu (≥6)<input id="u-pass" type="password" autocomplete="new-password"></label>
+          <label class="lbl-s">Quyền<select id="u-role"><option value="tester">Tester</option><option value="viewer">Chỉ xem</option></select></label><button class="go sm" type="button" id="u-add">Thêm / đổi</button></div>
+        <p class="hint" id="u-msg"></p>
+      </div>
+    </details>
     <div class="panel" id="sched">
       <div class="ph"><span>⏰ Hẹn giờ chạy tự động</span><span class="muted" id="s-count"></span></div>
       <div class="gbody">
@@ -204,6 +242,7 @@
     <div id="lfields" class="lfields">
       <p class="hint" id="lhint">Nhập mật khẩu truy cập (TESTHUB_TOKEN) của server.</p>
       <input id="lserver" type="url" inputmode="url" autocomplete="url" placeholder="https://testhub.ten-mien.com" hidden>
+      <input id="luser" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Tên tài khoản (bỏ trống nếu dùng mật khẩu chung)">
       <input id="lpass" type="password" autocomplete="current-password" placeholder="Mật khẩu">
       <button class="go" type="submit">Vào</button>
       <button class="lghost" type="button" id="lback" hidden>← Chọn cách khác</button>
