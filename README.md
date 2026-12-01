@@ -1,45 +1,52 @@
-# TestHub · kiểm thử web, API & app Android
+# TestHub
 
-Tool kiểm thử **chức năng** cho web, API và app Android — chạy trên **điện thoại**, **PC/laptop** hoặc **máy chủ**.
+Mình làm TestHub vì lười. Mỗi lần ra bản mới lại phải mở từng trang, bấm từng nút, cài lại app lên điện thoại rồi ngồi xem nó có văng không. Làm vài lần thấy mỏi tay quá nên mình gom hết vào một chỗ, để máy làm thay.
 
-> Code mình viết kiểu vibe cho vui, chạy được là mừng 😄 Thích thì tải về dùng, tham khảo thoải mái.
+Code viết theo kiểu vibe, chạy được là mình vui rồi. Ai thấy có ích thì cứ tải về dùng, đọc tham khảo, không cần hỏi.
 
-## Làm được gì
-- **Web/API** — dán link là test: tải trang, tiêu đề, tốc độ, header bảo mật, chụp màn hình · **giả lập nhiều máy** (iPhone, Galaxy, Pixel, iPad, PC) + kiểm tràn ngang · test file `.html/.zip/.tgz`.
-- **App Android** — lưới icon thật các app trên máy · ⚡ Nhanh · 🧭 Như tester (tự bấm khắp app, né nút nguy hiểm) · 🔁 Dùng nhiều lần (RAM rò, mở chậm dần, văng) · ném file `.apk .apks .xapk .apkm .aab` vào là cài rồi test.
-  - Ngay trên điện thoại qua [Shizuku](https://shizuku.rikka.app/) (không cần PC) · hoặc qua PC bằng adb, **nhiều máy/máy ảo một lượt**.
-- **Kịch bản YAML** — web · api · android · so ảnh · database · shell · plugin · **dán kịch bản** chạy luôn.
-- **🏢 Nhiều site · hệ thống đại lý** — quét hàng loạt domain theo cấp: thương hiệu, tên đại lý, **giá niêm yết lệch bao nhiêu %**, **khuyến mãi hết hạn chưa gỡ**, logo, số ĐT/email, link hỏng, SSL, ảnh trang chủ, **so với lần quét trước**, xuất CSV.
-- **Doanh nghiệp** — 📊 tổng quan (biểu đồ, lỗi nhiều nhất) · ⬇ **PDF** · 🔔 **cảnh báo Telegram / Slack / Discord / webhook** · PDF tuần tự gửi · 👥 **tài khoản & phân quyền** (quản trị / tester / chỉ xem).
-- **⏰ Hẹn giờ** — một lần · mỗi N phút · hằng ngày / tuần / tháng.
-- Lịch sử, báo cáo HTML + JUnit (CI), chế độ **Demo** không cần gì.
+## Nó làm được gì
 
-## Tải về — thư mục [`downloads/`](downloads)
-| File | Dùng |
-|------|------|
-| [`TestHub-1.0.0-build2005.apk`](downloads/TestHub-1.0.0-build2005.apk) | cài thẳng lên Android (bản dự phòng, build sớm — chưa có các tính năng mới nhất; muốn đủ thì build lại từ `testhub-mobile`) |
-| [`testhub-1.0.0.zip`](downloads/testhub-1.0.0.zip) | bản PC/laptop (Windows/Mac/Linux) — giải nén, bấm đúp `TestHub-Server` |
-| [`testhub-mobile-1.0.0.zip`](downloads/testhub-mobile-1.0.0.zip) | gói để build APK/AAB **có plugin** (Capacitor 8) |
-| [`testhub-mobile-lite-1.0.0.zip`](downloads/testhub-mobile-lite-1.0.0.zip) | như trên, không plugin |
-| [`testhub-store-1.0.0.zip`](downloads/testhub-store-1.0.0.zip) | ảnh, mô tả, trang quyền riêng tư cho Google Play |
+Với web, bạn dán link vào là nó mở trang, đọc tiêu đề, đo tốc độ, xem header bảo mật rồi chụp màn hình lại. Muốn biết trang hiển thị trên iPhone, Galaxy, iPad hay máy tính ra sao thì chọn máy để nó giả lập, có kiểm luôn trang có bị tràn ngang không. Có sẵn file `.html` hay bản build nén `.zip`, `.tgz` thì ném vào cũng được.
 
-## Thư mục
-| Thư mục | Có gì |
-|---------|-------|
-| `/` | máy chủ: `src/` (Node), `public/` (giao diện), `bin/` (Rust/Go), `py/`, launcher, Docker |
-| `docs/` | hướng dẫn 00–13 |
-| `mobile/` | gói app (`www/`, icon, plugin, `build.json`) |
-| `native/` | plugin Capacitor `capacitor-testhub-shell` (Java · Shizuku) |
-| `store/` | nội dung Google Play |
+Với app Android, nó hiện đúng icon các app trong máy để bạn chọn. Có ba cách test. Nhanh là mở app, xoay màn hình, cho về nền rồi mở lại, xem có văng không. Như tester là tự đi khắp app, bấm từng nút, gõ thử vào ô nhập, nhưng né mấy nút kiểu xoá, thanh toán, đăng xuất. Dùng nhiều lần là mở đi mở lại hàng chục vòng để bắt app rò RAM hoặc chậm dần. Có file `.apk`, `.apks`, `.xapk`, `.apkm` hay `.aab` thì ném vào, nó cài rồi test luôn.
+
+Phần test app chạy được ngay trên điện thoại nhờ Shizuku, không cần máy tính. Có máy tính thì cắm nhiều điện thoại hoặc mở thêm máy ảo, bấm một lần là chạy trên tất cả.
+
+Ai quen viết kịch bản thì có YAML: web, API, app, so ảnh, kiểm database, chạy lệnh shell, tự viết plugin. Không muốn tạo file thì dán thẳng kịch bản vào ô là chạy.
+
+Phần mình thích nhất là quét nhiều site cùng lúc. Công ty có cả chục site đại lý, mỗi cấp đặt tên một kiểu. Nó đi qua từng site, xem có đúng tên thương hiệu, tên đại lý không, giá niêm yết lệch bao nhiêu phần trăm so với giá chuẩn, khuyến mãi nào hết hạn rồi mà chưa gỡ, có logo không, link nào hỏng, SSL còn mấy ngày. Lần sau quét lại, nó cho biết chỗ nào đã đổi. Kết quả xuất ra CSV để mở bằng Excel.
+
+Còn lại là mấy thứ cho người quản lý: hẹn giờ chạy tự động theo ngày, tuần, tháng; có lỗi thì báo qua Telegram, Slack, Discord hoặc webhook; trang tổng quan có biểu đồ và danh sách chỗ hay lỗi nhất; xuất báo cáo PDF, có thể tự gửi mỗi sáng thứ hai; tạo tài khoản cho từng người với quyền quản trị, tester hoặc chỉ xem.
+
+## Tải về
+
+Mọi thứ nằm trong thư mục [`downloads`](downloads):
+
+- [`TestHub-1.0.0-build2005.apk`](downloads/TestHub-1.0.0-build2005.apk) là bản Android mình build sẵn để dự phòng. Bản này build sớm nên chưa có mấy tính năng mới nhất. Muốn đủ thì build lại từ gói mobile bên dưới.
+- [`testhub-1.0.0.zip`](downloads/testhub-1.0.0.zip) là bản cho máy tính, chạy được trên Windows, Mac, Linux. Giải nén rồi bấm đúp `TestHub-Server`.
+- [`testhub-mobile-1.0.0.zip`](downloads/testhub-mobile-1.0.0.zip) là gói để build APK hoặc AAB bằng Capacitor 8, có kèm plugin Shizuku. Bản [`lite`](downloads/testhub-mobile-lite-1.0.0.zip) thì không có plugin.
+- [`testhub-store-1.0.0.zip`](downloads/testhub-store-1.0.0.zip) là ảnh, mô tả và trang chính sách quyền riêng tư để đưa lên Google Play.
 
 ## Chạy thử
+
+Máy tính cần Node 22 trở lên. Giải nén bản cho máy tính rồi chạy:
+
 ```bash
-node start-server.js          # cần Node 22+ · hoặc bấm đúp TestHub-Server.bat / .command / .sh
-docker compose up -d          # nhớ đặt TESTHUB_TOKEN
+node start-server.js
 ```
-App điện thoại: **📱 Test ngay trên máy này** · **🔐 Nối máy chủ** · **Xem thử (Demo)**.
 
-## Dùng có trách nhiệm
-Chỉ test app/site của mình hoặc được phép. Đây là kiểm thử chức năng — không dùng để tấn công, làm quá tải hay tạo lượt xem/tương tác giả.
+Hoặc bấm đúp `TestHub-Server.bat` trên Windows, `.command` trên Mac, `.sh` trên Linux. Ai dùng Docker thì `docker compose up -d`, nhớ đặt `TESTHUB_TOKEN` làm mật khẩu.
 
-Bên thứ ba: phông Inter / Space Grotesk / JetBrains Mono (SIL OFL), js-yaml (MIT), cheerio (MIT), app-info-parser (MIT), Shizuku API (Apache 2.0), Capacitor (MIT), Playwright (Apache 2.0).
+Trên điện thoại, mở app sẽ thấy ba lựa chọn: test ngay trên máy, nối với máy chủ, hoặc xem thử bằng dữ liệu mẫu.
+
+Hướng dẫn kỹ hơn nằm trong thư mục [`docs`](docs), đánh số từ 01 đến 13.
+
+## Trong repo có gì
+
+Thư mục gốc là phần máy chủ: `src` viết bằng Node, `public` là giao diện, `bin` có mấy công cụ viết bằng Rust và Go, `py` để xuất báo cáo, cùng file chạy và cấu hình Docker. `mobile` là gói app, `native` là plugin Android viết bằng Java, `store` là nội dung cho Google Play.
+
+## Một lời nhắn
+
+Chỉ test app và site của bạn, hoặc của người đã cho phép. Mình làm cái này để kiểm thử, không phải để tấn công, làm sập server hay buff lượt xem.
+
+Có dùng lại của người khác: phông chữ Inter, Space Grotesk, JetBrains Mono (giấy phép SIL OFL), js-yaml, cheerio, app-info-parser, Capacitor (MIT), Shizuku API và Playwright (Apache 2.0). Cảm ơn mọi người.
