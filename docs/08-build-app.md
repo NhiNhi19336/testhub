@@ -17,19 +17,19 @@ Android không chạy được engine (Playwright, adb, Rust/Go, Python), nên a
 **A. VPS / server có Docker** (bền, nên dùng):
 ```bash
 tar xzf testhub-1.0.0.tgz && cd testhub
-# sửa TESTHUB_TOKEN trong docker-compose.yml
-docker compose up -d                 # engine ở cổng 4300
+echo "TESTHUB_TOKEN=$(openssl rand -hex 16)" > .env   # mật khẩu ngẫu nhiên, giữ kín file .env
+docker compose up -d                 # engine ở cổng 4300, chỉ nghe trên chính máy này
 ```
 Đặt sau Caddy/Nginx có HTTPS (Caddy tự cấp chứng chỉ: `testhub.ten-mien.com { reverse_proxy localhost:4300 }`).
 
 **B. PC ở nhà + tunnel** (miễn phí, PC phải bật):
 ```bash
-TESTHUB_TOKEN=mat-khau-manh ./run.sh
+HOST=127.0.0.1 TESTHUB_TOKEN="$(openssl rand -hex 16)" ./run.sh   # chỉ nghe trên máy này, ra ngoài qua tunnel
 cloudflared tunnel --url http://localhost:4300    # in ra link https://xxx.trycloudflare.com
 ```
 Link trycloudflare đổi mỗi lần chạy → làm APK thì dùng *named tunnel* + tên miền cố định.
 
-> **Bắt buộc đặt `TESTHUB_TOKEN`** (mật khẩu). Server từ chối mở ra mạng nếu thiếu — vì ai vào được là chạy được lệnh shell trên máy bạn. Đăng nhập 1 lần, nhớ 30 ngày.
+> **Bắt buộc đặt `TESTHUB_TOKEN`** (mật khẩu). Server từ chối mở ra mạng nếu thiếu, hoặc nếu mật khẩu ngắn hơn 12 ký tự hay còn là mật khẩu mẫu, vì ai vào được là chạy được test trên máy bạn. Đăng nhập 1 lần, nhớ 30 ngày.
 
 ### Bước 2 — Tạo APK + AAB (PWABuilder, không cần cài gì)
 

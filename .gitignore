@@ -6,3 +6,5 @@ bin/cloudflared*
 bin/platform-tools/
 bin/bundletool-*.jar
 bin/*.jks
+.env
+.khong-tai-adb

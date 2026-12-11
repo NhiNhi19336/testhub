@@ -1,11 +1,14 @@
-# docker compose up -d   (nhớ đổi mật khẩu)
+# Chạy:  TESTHUB_TOKEN="$(openssl rand -hex 16)" docker compose up -d
+# (hoặc ghi TESTHUB_TOKEN=... vào file .env cạnh file này). Không đặt mật khẩu thì compose báo lỗi, không chạy.
 services:
   testhub:
     build: .
     restart: unless-stopped
-    ports: ["4300:4300"]
+    # Mặc định chỉ mở trên chính máy này. Muốn máy khác trong mạng vào được thì đổi thành "4300:4300"
+    # (nhớ dùng mật khẩu dài, ngẫu nhiên — ai có mật khẩu là chạy được test trên máy bạn).
+    ports: ["127.0.0.1:4300:4300"]
     environment:
-      TESTHUB_TOKEN: "doi-mat-khau-nay"
+      TESTHUB_TOKEN: "${TESTHUB_TOKEN:?Đặt TESTHUB_TOKEN (chuỗi ngẫu nhiên từ 12 ký tự) trước khi chạy}"
     volumes:
       - ./projects:/app/projects     # kịch bản sửa ngoài máy, khỏi build lại
       - ./reports:/app/reports       # giữ report + lịch sử khi restart
