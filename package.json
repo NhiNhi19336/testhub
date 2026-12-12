@@ -1,6 +1,6 @@
 {
   "name": "testhub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "TestHub - polyglot test runner for other apps",
   "type": "module",
@@ -8,7 +8,8 @@
     "testhub": "src/server.js"
   },
   "scripts": {
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node test/smoke.mjs"
   },
   "dependencies": {
     "bytebuffer": "^5.0.1",
@@ -19,5 +20,8 @@
     "playwright": "1.65.1",
     "pngjs": "^7.0.0",
     "qrcode-terminal": "^0.12.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

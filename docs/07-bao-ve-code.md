@@ -7,6 +7,8 @@ npm run protect   # tạo dist/  (đã obfuscate)
 npm run pack      # -> testhub-1.0.0.tgz  (kèm run.sh + icon)
 ```
 
+> Các lệnh `npm run protect`, `pack`, `release` và `build/protect.js` nằm trong bản mã gốc của mình, không có trong repo này. Repo này chỉ chứa bản đã build.
+
 ## Các lớp
 
 | Thành phần | Lớp bảo vệ | Công cụ |

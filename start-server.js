@@ -30,7 +30,7 @@ const waitPort = (port, ms) => new Promise((ok) => {
 say('\n  TestHub-Server\n');
 
 // 0) Node
-if (+process.versions.node.split('.')[0] < 20) die(`Cần Node.js 22 trở lên (máy đang có ${process.versions.node}). Tải tại https://nodejs.org`);
+if (+process.versions.node.split('.')[0] < 22) die(`Cần Node.js 22 trở lên (máy đang có ${process.versions.node}). Tải tại https://nodejs.org`);
 
 // 1) thư viện
 if (!fs.existsSync(path.join(ROOT, 'node_modules/js-yaml'))) {

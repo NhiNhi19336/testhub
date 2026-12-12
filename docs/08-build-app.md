@@ -16,7 +16,7 @@ Android không chạy được engine (Playwright, adb, Rust/Go, Python), nên a
 
 **A. VPS / server có Docker** (bền, nên dùng):
 ```bash
-tar xzf testhub-1.0.0.tgz && cd testhub
+unzip testhub-1.0.1.zip && cd testhub
 echo "TESTHUB_TOKEN=$(openssl rand -hex 16)" > .env   # mật khẩu ngẫu nhiên, giữ kín file .env
 docker compose up -d                 # engine ở cổng 4300, chỉ nghe trên chính máy này
 ```
@@ -24,12 +24,14 @@ docker compose up -d                 # engine ở cổng 4300, chỉ nghe trên 
 
 **B. PC ở nhà + tunnel** (miễn phí, PC phải bật):
 ```bash
-HOST=127.0.0.1 TESTHUB_TOKEN="$(openssl rand -hex 16)" ./run.sh   # chỉ nghe trên máy này, ra ngoài qua tunnel
+TESTHUB_TOKEN="$(openssl rand -hex 16)" ./run.sh   # mặc định chỉ nghe trên máy này, ra ngoài qua tunnel
 cloudflared tunnel --url http://localhost:4300    # in ra link https://xxx.trycloudflare.com
 ```
 Link trycloudflare đổi mỗi lần chạy → làm APK thì dùng *named tunnel* + tên miền cố định.
 
 > **Bắt buộc đặt `TESTHUB_TOKEN`** (mật khẩu). Server từ chối mở ra mạng nếu thiếu, hoặc nếu mật khẩu ngắn hơn 12 ký tự hay còn là mật khẩu mẫu, vì ai vào được là chạy được test trên máy bạn. Đăng nhập 1 lần, nhớ 30 ngày.
+>
+> Mặc định server chỉ nghe trên chính máy này (`127.0.0.1`), kể cả khi đã đặt mật khẩu. Muốn máy khác trong mạng vào thẳng thì phải ghi rõ `HOST=0.0.0.0` (cùng mật khẩu ≥ 12 ký tự).
 
 ### Bước 2 — Tạo APK + AAB (PWABuilder, không cần cài gì)
 

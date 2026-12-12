@@ -1,3 +1,11 @@
 node_modules
 reports
 *.tgz
+.git
+downloads
+.env
+mat-khau.txt
+ket-noi.txt
+.khong-tai-adb
+bin/platform-tools
+bin/cloudflared*
