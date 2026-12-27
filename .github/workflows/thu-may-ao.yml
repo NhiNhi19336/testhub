@@ -10,7 +10,8 @@ permissions:
 jobs:
   may-ao:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
+    env: { ANDROID_AVD_HOME: /tmp/avd }
     strategy:
       fail-fast: false
       matrix:
@@ -23,7 +24,7 @@ jobs:
       - run: npm test
       - name: Mở 2 máy ảo
         run: |
-          sudo chmod 666 /dev/kvm
+          sudo chmod 666 /dev/kvm; mkdir -p "$ANDROID_AVD_HOME"
           S="$ANDROID_HOME"; IMG="system-images;android-${{ matrix.api }};default;x86_64"
           export PATH="$S/cmdline-tools/latest/bin:$S/platform-tools:$S/emulator:$PATH"
           echo "$S/platform-tools" >> "$GITHUB_PATH"
@@ -34,7 +35,7 @@ jobs:
             nohup emulator -avd "th$p" -port "$p" -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 2 > "/tmp/$p.log" 2>&1 &
           done
           for p in 5554 5556; do
-            timeout 600 adb -s "emulator-$p" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+            timeout 300 adb -s "emulator-$p" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           done
           sleep 20; adb devices -l
       - name: Cài app và thử nhân bản
@@ -46,5 +47,6 @@ jobs:
           node test/clone-that.mjs "$PKG" 2
       - name: Nhật ký khi lỗi
         if: failure()
+        timeout-minutes: 2
         run: |
-          for p in 5554 5556; do tail -5 "/tmp/$p.log"; adb -s "emulator-$p" shell pm list users || true; adb -s "emulator-$p" logcat -d -b crash | tail -40 || true; done
+          for p in 5554 5556; do tail -5 "/tmp/$p.log"; timeout 10 adb -s "emulator-$p" shell pm list users || true; timeout 20 adb -s "emulator-$p" logcat -d -b crash | tail -40 || true; done
