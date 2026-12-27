@@ -45,6 +45,13 @@ jobs:
           PKG=$(adb -s emulator-5554 shell pm list packages -3 | tr -d '\r' | sed 's/package://' | head -1); echo "$PKG"
           adb -s emulator-5554 shell pm get-max-users
           node test/clone-that.mjs "$PKG" 2
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+      - name: Như điện thoại khoá người dùng phụ (chỉ còn hồ sơ công việc), chế độ Như tester
+        env: { TH_MODE: explore }
+        run: |
+          for p in 5554 5556; do S="emulator-$p"; adb -s $S root; adb -s $S wait-for-device; adb -s $S shell setprop fw.max_users 1; adb -s $S unroot; adb -s $S wait-for-device; done
+          sleep 3; adb -s emulator-5554 shell pm get-max-users
+          node test/clone-that.mjs "$PKG" 2
       - name: Nhật ký khi lỗi
         if: failure()
         timeout-minutes: 2

@@ -12,7 +12,7 @@ const srv = spawn(process.execPath, ['src/server.js'], { cwd: ROOT, stdio: 'inhe
 process.on('exit', () => srv.kill());
 let bad = 0;
 const ok = (name, cond, extra = '') => { console.log(`${cond ? '✓' : '✗'} ${name}${cond ? '' : `  ${extra}`}`); if (!cond) bad++; };
-const api = async (p, body) => (await fetch(URL0 + p, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json();
+const api = async (p, body) => (await fetch(URL0 + p, { headers: { connection: 'close', ...(body && { 'content-type': 'application/json' }) }, ...(body && { method: 'POST', body: JSON.stringify(body) }) })).json();
 const adb = (serial, cmd) => { const r = spawnSync(process.env.TH_ADB || 'adb', ['-s', serial, 'shell', cmd], { encoding: 'utf8' }); return (r.stdout + r.stderr).trim(); };
 await new Promise((r) => setTimeout(r, 2000));
 
@@ -25,7 +25,7 @@ ok('tạo bản sao', made.ok);
 const slots = await api(`/api/android/clones?serials=${serials}`);
 console.log(JSON.stringify(slots));
 
-const { runId } = await api('/api/android/test', { serials, package: pkg, mode: 'smoke', explore: true, clones: true, timeout: 60000 });
+const { runId } = await api('/api/android/test', { serials, package: pkg, mode: process.env.TH_MODE || 'smoke', explore: true, actions: 10, clones: true, timeout: 60000 });
 const events = (await (await fetch(`${URL0}/api/stream?runId=${runId}`)).text()).split('\n\n').filter(Boolean).map((x) => JSON.parse(x.slice(6)));
 const time = {};
 for (const e of events) {
