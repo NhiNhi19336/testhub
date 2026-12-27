@@ -1,0 +1,50 @@
+# Thử TestHub trên 2 máy ảo Android thật: bản chính + bản sao chạy cùng lúc.
+name: Thử máy ảo Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/testhub-nhan-ban]
+    paths: [src/**, test/**, .github/workflows/thu-may-ao.yml]
+permissions:
+  contents: read
+jobs:
+  may-ao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --omit=dev --no-audit --no-fund --no-package-lock
+      - run: npm test
+      - name: Mở 2 máy ảo
+        run: |
+          sudo chmod 666 /dev/kvm
+          S="$ANDROID_HOME"; IMG="system-images;android-${{ matrix.api }};default;x86_64"
+          export PATH="$S/cmdline-tools/latest/bin:$S/platform-tools:$S/emulator:$PATH"
+          echo "$S/platform-tools" >> "$GITHUB_PATH"
+          (yes || true) | sdkmanager --install "$IMG" emulator platform-tools > /dev/null
+          adb start-server
+          for p in 5554 5556; do
+            echo no | avdmanager create avd -n "th$p" -k "$IMG" -d pixel_6
+            nohup emulator -avd "th$p" -port "$p" -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 2 > "/tmp/$p.log" 2>&1 &
+          done
+          for p in 5554 5556; do
+            timeout 600 adb -s "emulator-$p" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          done
+          sleep 20; adb devices -l
+      - name: Cài app và thử nhân bản
+        env: { TH_KIEM_DU_LIEU: "1" }
+        run: |
+          for p in 5554 5556; do adb -s "emulator-$p" install downloads/TestHub-1.0.0-build2005.apk; done
+          PKG=$(adb -s emulator-5554 shell pm list packages -3 | tr -d '\r' | sed 's/package://' | head -1); echo "$PKG"
+          adb -s emulator-5554 shell pm get-max-users
+          node test/clone-that.mjs "$PKG" 2
+      - name: Nhật ký khi lỗi
+        if: failure()
+        run: |
+          for p in 5554 5556; do tail -5 "/tmp/$p.log"; adb -s "emulator-$p" shell pm list users || true; adb -s "emulator-$p" logcat -d -b crash | tail -40 || true; done

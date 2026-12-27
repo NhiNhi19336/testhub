@@ -78,5 +78,52 @@ for (const f of ['projects/demo-shop/mock-backend.yaml', 'projects/android-app/m
   ok(`  có report.html + junit`, !!m && fs.existsSync(path.join(m[1].trim(), 'report.html')) && fs.existsSync(path.join(m[1].trim(), 'report.junit.xml')));
 }
 
+// 4) nhân bản app, chạy với adb giả (test/fake-adb.mjs): 2 máy ảo + 1 điện thoại chỉ cho hồ sơ công việc
+if (process.platform !== 'win32') {
+  const FA = path.join(ROOT, 'fake.json'), PKG = 'com.a.b', EMU = ['emulator-5554', 'emulator-5556'];
+  const state = (d) => JSON.parse(fs.readFileSync(`${FA}.${d}`, 'utf8'));
+  const log = () => fs.readFileSync(`${FA}.log`, 'utf8').trim().split('\n').map((x) => JSON.parse(x));
+  const c4 = start({ TESTHUB_TOKEN: TOK, FAKE_ADB_STATE: FA, TH_ADB: path.join(SRC, 'test/fake-adb.mjs'), TH_CLONE_WAIT_MS: '20' });
+  await new Promise((r) => setTimeout(r, 1500));
+  try {
+    const url = '/api/android/clones', act = async (b, h) => { const x = await post(url, { serials: EMU, package: PKG, ...b }, h); return { s: x.s, d: JSON.parse(x.t) }; };
+    await post('/api/users', { name: 'xem', pass: 'secret12', role: 'viewer' });
+    const vk = JSON.parse((await post('/api/login', { user: 'xem', pass: 'secret12' }, {})).t).key;
+    ok('nhân bản: cần đăng nhập', (await rq(`${url}?serials=${EMU[0]}`)).s === 401);
+    ok('nhân bản: tài khoản xem bị chặn', (await act({ action: 'add', count: 1 }, { 'x-th-token': vk })).s === 403);
+    ok('nhân bản: chặn chèn lệnh', (await act({ action: 'add', count: 1, package: 'com.a.b;reboot' })).s === 400 && (await act({ action: 'add', count: 1, serials: ['x; reboot'] })).s === 400 && (await act({ action: 'del', n: '1; reboot' })).s === 400);
+    ok('nhân bản: chặn số lượng lạ', (await act({ action: 'add', count: 99 })).s === 400 && (await act({ action: 'add', count: 0 })).s === 400);
+    let a = await act({ action: 'add', count: 2 });
+    ok('tạo 2 bản sao trên 2 máy ảo', a.d.ok && EMU.every((d) => Object.keys(state(d).users).length === 3), JSON.stringify(a.d));
+    a = await act({ action: 'add', count: 2 });
+    ok('bấm lại không tạo thừa', a.d.ok && Object.keys(state(EMU[0]).users).length === 3);
+    a = await act({ action: 'add', count: 2, serials: ['R58M1'] });
+    ok('máy khoá người dùng phụ: còn 1 bản, báo rõ', a.d.ok && /chỉ cho 1/.test(a.d.results[0].out), JSON.stringify(a.d));
+    ok('app chưa cài thì báo lỗi', (await act({ action: 'add', count: 1, package: 'com.khong.co' })).d.ok === false);
+    fs.writeFileSync(`${FA}.${EMU[0]}`, JSON.stringify((() => { const s = state(EMU[0]); s.users[50] = { name: 'BanBe', flags: '410', run: 0, apps: {}, set: {} }; return s; })()));
+
+    const before = log().length;
+    const { runId } = JSON.parse((await post('/api/android/test', { serials: 'all', package: PKG, mode: 'smoke', clones: true, explore: true }, A)).t);
+    ok('đang test thì không cho nhân bản', (await act({ action: 'add', count: 1 })).s === 409);
+    const ev = (await rq(`/api/stream?runId=${runId}`, { headers: A })).t.split('\n\n').filter(Boolean).map((x) => JSON.parse(x.slice(6)));
+    const ends = ev.filter((e) => e.type === 'case-end').map((e) => e.data);
+    ok('test bản chính + bản sao: 8 case đạt', ends.length === 8 && ends.every((e) => e.status === 'pass') && new Set(ends.map((e) => e.name)).size === 8, JSON.stringify(ends.map((e) => [e.name, e.status, e.error])));
+    const run = log().slice(before), span = (d) => { const t = run.filter((x) => x.serial === d && /force-stop|am start/.test(x.cmd)).map((x) => x.t); return [Math.min(...t), Math.max(...t)]; };
+    const [p, q] = EMU.map(span);
+    ok('các máy chạy song song', p[0] < q[1] && q[0] < p[1]);
+    ok('mở đúng từng bản', ['--user 10', '--user 11'].every((u) => run.some((x) => x.serial === EMU[0] && x.cmd.includes(`am start ${u} `))));
+    ok('xong trả máy về người dùng chính', EMU.every((d) => state(d).cur === 0 && [10, 11].every((i) => !state(d).users[i].run)));
+    ok('không gửi lệnh lạ cho adb', !fs.existsSync(`${FA}.la`), fs.existsSync(`${FA}.la`) && fs.readFileSync(`${FA}.la`, 'utf8'));
+
+    a = await act({ action: 'wipe', n: 1 });
+    let u = state(EMU[0]).users;
+    ok('làm mới 1 bản không đụng bản khác', a.d.ok && u[10].apps[PKG] === 'da-xoa' && u[11].apps[PKG] === 'moi-11' && u[0].apps[PKG] === 'goc');
+    a = await act({ action: 'del', n: 1 });
+    u = state(EMU[0]).users;
+    ok('xoá bản sao chỉ xoá đúng bản đó', a.d.ok && !u[10] && !!u[11] && !!u[0] && !!u[50], JSON.stringify(a.d));
+    ok('không xoá được người dùng khác', (await act({ action: 'del', n: 50, serials: [EMU[0]] })).d.ok === false && !!state(EMU[0]).users[50]);
+  } finally { c4.p.kill(); }
+}
+
 console.log(bad ? `\n${bad} mục sai` : '\nTất cả đạt');
 process.exit(bad ? 1 : 0);

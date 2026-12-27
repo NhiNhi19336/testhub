@@ -104,6 +104,19 @@
           <div class="arow" id="a-mode-opt"></div>
         </div>
       </div>
+      <div class="panel" id="a-clone-box">
+        <div class="ph"><span>Nhân bản app</span></div>
+        <div class="gbody">
+          <p class="hint">Mỗi bản sao có dữ liệu riêng, bản chính không đổi. Một máy chạy lần lượt từng bản, nhiều máy thì chạy song song.</p>
+          <div class="arow">
+            <select id="c-n" class="search" style="flex:1;width:auto" aria-label="Số bản sao"><option value="1">1 bản sao</option><option value="2">2 bản sao</option><option value="3">3 bản sao</option><option value="4">4 bản sao</option></select>
+            <button class="lghost sm" type="button" id="c-add" disabled>Nhân bản</button>
+          </div>
+          <div id="c-list"></div>
+          <label class="hint"><input type="checkbox" id="c-run" checked> Test luôn các bản sao</label>
+          <p class="hint" id="c-msg" role="status"></p>
+        </div>
+      </div>
     </div>
     <div class="panel" id="a-appsbox">
       <div class="ph"><span>App trên máy</span><span class="muted" id="a-count"></span>
@@ -253,6 +266,7 @@
 <script src="/js-yaml.min.js"></script>
 <script src="/th-android.js"></script>
 <script src="/th-sites.js"></script>
+<script src="/clones.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

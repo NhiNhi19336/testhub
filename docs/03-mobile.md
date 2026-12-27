@@ -17,10 +17,24 @@ Dùng app TestHub bản build **"có plugin"** (`testhub-mobile-1.0.0.zip`). Mà
 ## Nhiều máy cùng lúc (máy chủ PC)
 
 - Nối nhiều điện thoại (USB/Wi-Fi) và/hoặc **máy ảo Android Studio** (AVD — hiện là `emulator-5554`, ghi "máy ảo"): tất cả hiện trong *Điện thoại đang nối*.
-- Tick nhiều máy (hoặc **Chọn cả N máy**) → chọn app → **Test** 1 lần: mỗi máy 1 case, kết quả + ảnh riêng, chạy lần lượt trong 1 lượt.
+- Tick nhiều máy (hoặc **Chọn cả N máy**) → chọn app → **Test** 1 lần: mỗi máy 1 case, kết quả + ảnh riêng, các máy chạy song song.
 - **⬆ Cài file app** khi đã tick nhiều máy → cài lên tất cả rồi test.
 - Web: chọn nhiều **model giả lập** ở tab ⚡ Web (iPhone 15/SE, Galaxy S24/A55, Pixel 7, iPad Mini/Pro 11, Galaxy Tab S9, PC) → mỗi model: đúng màn hình, tỉ lệ điểm ảnh, cảm ứng, user-agent, kiểm **tràn ngang**, chụp.
 - API: `POST /api/android/test` `{ "package": "com.ten.app", "serials": "all" | ["R58M123","emulator-5554"], "mode": "explore" }`.
+
+## Nhân bản app (máy chủ PC)
+
+Test nhiều bản của cùng một app, mỗi bản có đăng nhập, cài đặt, dữ liệu riêng.
+
+1. Tab 📱 App: tick máy, chọn app → khung **Nhân bản app** → chọn số bản sao (tối đa 4) → **Nhân bản**.
+2. Để tick **Test luôn các bản sao** rồi bấm **▶ Test**: bản chính và từng bản sao ra kết quả riêng.
+3. **Làm mới** đưa một bản sao về như mới cài. **Xoá** bỏ hẳn bản sao đó. Bản chính không bị đụng tới.
+
+- Mỗi bản sao là một *người dùng* Android riêng tên `TestHub-1`, `TestHub-2`… File app và chữ ký giữ nguyên, thông tin máy không đổi.
+- Một máy chỉ có một màn hình nên chạy lần lượt từng bản. Muốn chạy cùng lúc thì mở thêm máy ảo.
+- Cần Android 8 trở lên. Máy ảo thường cho 3 bản sao. Nhiều điện thoại khoá người dùng phụ: khi đó TestHub thử tạo 1 bản dạng *hồ sơ công việc*, không được thì báo rõ.
+- Đừng cầm máy trong lúc test bản sao, vì màn hình đang ở người dùng khác. Xong TestHub tự trả về người dùng cũ.
+- Kịch bản YAML: thêm `clone: 1` vào case `type: android`. API: `"clones": true` trong `POST /api/android/test`.
 
 ## Cách 2 · Qua máy chủ TestHub trên PC (tab 📱 App, không cần viết kịch bản)
 

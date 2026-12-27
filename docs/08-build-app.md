@@ -16,7 +16,7 @@ Android không chạy được engine (Playwright, adb, Rust/Go, Python), nên a
 
 **A. VPS / server có Docker** (bền, nên dùng):
 ```bash
-unzip testhub-1.0.1.zip && cd testhub
+unzip testhub-1.1.0.zip && cd testhub
 echo "TESTHUB_TOKEN=$(openssl rand -hex 16)" > .env   # mật khẩu ngẫu nhiên, giữ kín file .env
 docker compose up -d                 # engine ở cổng 4300, chỉ nghe trên chính máy này
 ```
